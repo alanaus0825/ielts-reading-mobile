@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正在加载 IELTS Reading</title>
+<style>body{margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#514952;background:#f4efed}main{text-align:center;padding:24px}progress{width:min(280px,80vw);height:10px}</style>
+<main><p>正在加载练习，请稍候…</p><progress id="p" max="9" value="0"></progress></main>
+<script>
+(async()=>{
+  const names=['part-00','part-01','part-02','part-03','part-04','part-05','part-06','part-07','part-08'];
+  const chunks=[]; let total=0;
+  for(let i=0;i<names.length;i++){
+    const r=await fetch(names[i],{cache:'no-store'});
+    if(!r.ok) throw new Error('加载失败');
+    const b=new Uint8Array(await r.arrayBuffer()); chunks.push(b); total+=b.length;
+    document.getElementById('p').value=i+1;
+  }
+  const all=new Uint8Array(total); let at=0;
+  for(const b of chunks){all.set(b,at);at+=b.length;}
+  document.open(); document.write(new TextDecoder().decode(all)); document.close();
+})().catch(()=>{document.querySelector('main').innerHTML='<p>网页加载失败，请刷新重试。</p>';});
+</script>

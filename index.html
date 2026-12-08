@@ -3,10 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>正在加载 IELTS Reading</title>
 <style>body{margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#514952;background:#f4efed}main{text-align:center;padding:24px}progress{width:min(280px,80vw);height:10px}</style>
-<main><p>正在加载练习，请稍候…</p><progress id="p" max="9" value="0"></progress></main>
+<main><p>正在加载练习，请稍候…</p><progress id="p" max="43" value="0"></progress></main>
 <script>
 (async()=>{
-  const names=['part-00','part-01','part-02','part-03','part-04','part-05','part-06','part-07','part-08'];
+  const names=Array.from({length:43},(_,i)=>'part-'+String(i).padStart(2,'0'));
   const chunks=[]; let total=0;
   for(let i=0;i<names.length;i++){
     const r=await fetch(names[i],{cache:'no-store'});
